@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Activity, ArrowLeft, BookOpen, Building2, ChevronRight, Database, ExternalLink, Globe2, GraduationCap, Search, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import type { FormEvent } from 'react'
+import { Activity, ArrowLeft, BookOpen, Building2, ChevronRight, Database, Globe2, Search, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import ResearcherCard from './components/ResearcherCard'
 import { isSupabaseConfigured } from './lib/supabase'
 import { searchResearchers } from './services/researcherService'
@@ -17,7 +18,7 @@ export default function App() {
   const [selected,setSelected] = useState<Researcher|null>(null)
   const [loading,setLoading] = useState(false)
   const [message,setMessage] = useState('')
-  async function runSearch(e: React.FormEvent) {
+  async function runSearch(e: FormEvent) {
     e.preventDefault(); if (!query.trim()) return
     setLoading(true); setMessage('')
     try {
